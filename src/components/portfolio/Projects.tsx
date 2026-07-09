@@ -10,7 +10,7 @@ type Category = "All" | "Security" | "AI" | "Web" | "Java" | "Python";
 
 const PROJECTS: {
   title: string; desc: string; tags: string[]; categories: Category[];
-  icon: React.ComponentType<{ className?: string }>; accent: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; accent: string;
   github?: string; demo?: string;
 }[] = [
   {
