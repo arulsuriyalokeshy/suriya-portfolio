@@ -1,24 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ScrollProgress, AnimatedBackground, Navbar, Hero,
+} from "@/components/portfolio/Core";
+import { About, Skills } from "@/components/portfolio/AboutSkills";
+import { Projects } from "@/components/portfolio/Projects";
+import { Certifications, LeetCode } from "@/components/portfolio/CertsLeetCode";
+import { GitHubSection, Experience, Achievements, Blog } from "@/components/portfolio/JourneyBlog";
+import { Contact, Footer, Loader } from "@/components/portfolio/ContactFooter";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { property: "og:image", content: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&h=630&fit=crop" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&h=630&fit=crop" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-dvh overflow-x-hidden bg-background text-foreground">
+      <Loader />
+      <ScrollProgress />
+      <AnimatedBackground />
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <LeetCode />
+        <GitHubSection />
+        <Experience />
+        <Achievements />
+        <Blog />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
