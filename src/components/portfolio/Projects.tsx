@@ -5,8 +5,9 @@ import {
   Bug, Network, Activity, FileSearch, Zap,
 } from "lucide-react";
 import { SectionHead, fadeUp } from "./Core";
+import { PROFILE } from "@/lib/profile";
 
-type Category = "All" | "Security" | "AI" | "Web" | "Java" | "Python";
+type Category = "All" | "Algorithms" | "AI & Agents" | "Security" | "Python" | "Full Stack";
 
 const PROJECTS: {
   title: string; desc: string; tags: string[]; categories: Category[];
@@ -14,56 +15,32 @@ const PROJECTS: {
   github?: string; demo?: string;
 }[] = [
   {
-    title: "AI-Powered SIEM Log Analyzer",
-    desc: "ML pipeline that ingests Syslog/Windows event logs, detects anomalies, and surfaces MITRE ATT&CK-mapped alerts.",
-    tags: ["Python", "TensorFlow", "Elastic", "Kafka"],
-    categories: ["Security", "AI", "Python"],
-    icon: Activity, accent: "from-neon-cyan to-neon-blue",
-    github: "#", demo: "#",
+    title: "DSA Visualizer – Interactive Algorithm Learning Platform",
+    desc: "An interactive web-based platform that visualizes sorting, searching algorithms, data structures, and tree traversals through step-by-step animations. Features include code tracing, variable monitoring, performance counters, adjustable animation speed, and optional AI-powered code analysis.",
+    tags: ["React", "TypeScript", "Algorithms", "DSA", "Data Structures", "AI Code Analysis", "Tailwind CSS"],
+    categories: ["Algorithms", "Full Stack", "AI & Agents"],
+    icon: Code2, accent: "from-neon-cyan via-neon-blue to-neon-purple",
+    github: `${PROFILE.github}?tab=repositories`,
   },
   {
-    title: "Blockchain Voting System",
-    desc: "Tamper-evident voting dApp built on Ethereum with zero-knowledge voter verification and audit trails.",
-    tags: ["Solidity", "React", "Hardhat", "IPFS"],
-    categories: ["Web", "Security"],
-    icon: Shield, accent: "from-neon-purple to-neon-cyan",
-    github: "#", demo: "#",
-  },
-  {
-    title: "OWASP Vulnerability Scanner",
-    desc: "Automated scanner that fingerprints web apps and tests the OWASP Top 10 with a modular plugin architecture.",
-    tags: ["Python", "Requests", "BeautifulSoup"],
+    title: "Python Port Scanner – Network Security Analysis Tool",
+    desc: "Developed a multithreaded TCP port scanner using Python to identify open ports, detect common services, analyze service banners, and inspect SSL/TLS details. Built a web interface with configurable scan parameters and support for exporting results in TXT, JSON, and CSV formats.",
+    tags: ["Python", "Multithreading", "TCP Sockets", "Network Security", "SSL/TLS", "Web Interface"],
     categories: ["Security", "Python"],
-    icon: Bug, accent: "from-neon-cyan to-neon-purple",
-    github: "#",
+    icon: Terminal, accent: "from-neon-blue to-neon-cyan",
+    github: `${PROFILE.github}?tab=repositories`,
   },
   {
-    title: "Network Monitoring Dashboard",
-    desc: "Real-time NetFlow/SNMP visualizer with alerting, topology mapping, and traffic anomaly detection.",
-    tags: ["Java", "Spring", "React", "InfluxDB"],
-    categories: ["Java", "Web", "Security"],
-    icon: Network, accent: "from-neon-blue to-neon-purple",
-    github: "#", demo: "#",
-  },
-  {
-    title: "Digital Forensics Toolkit",
-    desc: "CLI toolkit for memory, disk image, and browser artifact analysis with automated report generation.",
-    tags: ["Python", "Volatility", "SQLite"],
-    categories: ["Security", "Python"],
-    icon: FileSearch, accent: "from-neon-purple to-neon-blue",
-    github: "#",
-  },
-  {
-    title: "Security Automation Scripts",
-    desc: "Collection of scripts for recon, hardening audits, and CI/CD security gates. Battle-tested in home lab.",
-    tags: ["Bash", "Python", "Docker"],
-    categories: ["Security", "Python"],
-    icon: Zap, accent: "from-neon-cyan to-neon-purple",
-    github: "#",
+    title: "Powered Autonomous SOC – Multi-Agent Threat Detection & Incident Response Platform",
+    desc: "Developing an AI-powered Security Operations Center using multi-agent AI to analyze real endpoint logs, detect anomalies, correlate security alerts, and enrich threats with MITRE ATT&CK, CVE, and IOC intelligence. Building an interactive SIEM dashboard with explainable threat analysis, incident investigation, and analyst-approved response recommendations using Python, React, and AI-driven workflows.",
+    tags: ["Python", "React", "Multi-Agent AI", "SIEM", "Threat Detection", "MITRE ATT&CK", "Incident Response"],
+    categories: ["Security", "AI & Agents", "Python", "Full Stack"],
+    icon: Shield, accent: "from-neon-purple via-neon-blue to-neon-cyan",
+    github: `${PROFILE.github}?tab=repositories`,
   },
 ];
 
-const CATS: Category[] = ["All", "Security", "AI", "Web", "Java", "Python"];
+const CATS: Category[] = ["All", "Algorithms", "AI & Agents", "Security", "Python", "Full Stack"];
 
 export function Projects() {
   const [cat, setCat] = useState<Category>("All");
@@ -82,7 +59,7 @@ export function Projects() {
   return (
     <section id="projects" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHead eyebrow="./projects" title="Selected Work" desc="Security tooling, research prototypes, and full-stack builds." />
+        <SectionHead eyebrow="./projects" title="Featured Projects" desc="Interactive platforms, security tooling, and AI-driven systems." />
 
         <div className="mt-10 flex flex-col items-stretch gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2">
@@ -143,13 +120,23 @@ export function Projects() {
                   </div>
                   <div className="mt-5 flex items-center gap-2">
                     {p.github && (
-                      <a href={p.github} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/5 px-3 py-1.5 text-xs font-medium transition hover:border-neon-cyan/50 hover:text-neon-cyan">
-                        <Github className="h-3.5 w-3.5" /> Code
+                      <a
+                        href={p.github}
+                        target={p.github.startsWith("http") ? "_blank" : undefined}
+                        rel={p.github.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white/5 px-3 py-1.5 text-xs font-medium transition hover:border-neon-cyan/50 hover:text-neon-cyan"
+                      >
+                        <Github className="h-3.5 w-3.5" /> Source Code
                       </a>
                     )}
                     {p.demo && (
-                      <a href={p.demo} className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-3 py-1.5 text-xs font-semibold text-primary-foreground">
-                        <ExternalLink className="h-3.5 w-3.5" /> Live
+                      <a
+                        href={p.demo}
+                        target={p.demo.startsWith("http") ? "_blank" : undefined}
+                        rel={p.demo.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" /> Live Demo
                       </a>
                     )}
                   </div>

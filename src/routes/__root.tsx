@@ -74,9 +74,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const SITE_TITLE = "Suriya Prakash — Cybersecurity Engineer & Security Researcher";
+const SITE_TITLE = "Suriya Prakash — Software Development Engineer & Full Stack Developer";
 const SITE_DESC =
-  "Portfolio of Suriya Prakash, a cybersecurity engineering student building secure systems, exploring offensive security, and solving algorithmic problems in Java.";
+  "Portfolio of Suriya Prakash, a Software Development Engineer building scalable applications, solving complex algorithmic problems, and exploring Low-Level Design (LLD) & system design.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({

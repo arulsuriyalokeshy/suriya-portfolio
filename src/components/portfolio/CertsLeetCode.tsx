@@ -4,13 +4,13 @@ import {
   CheckCircle2, Clock,
 } from "lucide-react";
 import { SectionHead, fadeUp } from "./Core";
+import { PROFILE } from "@/lib/profile";
 
 /* ============ CERTIFICATIONS ============ */
 const CERTS = [
-  { name: "Google Cloud Career Launchpad", issuer: "Google Cloud", date: "2025", status: "Earned" },
-  { name: "Ethical Hacking Essentials", issuer: "EC-Council", date: "2025", status: "Earned" },
-  { name: "Networking Fundamentals", issuer: "Cisco NetAcad", date: "2024", status: "Earned" },
-  { name: "CompTIA Security+", issuer: "CompTIA", date: "2026", status: "In Progress" },
+  { name: "Google Cloud Career Launchpad", issuer: "Google Cloud", date: "2024", status: "Earned" },
+  { name: "Google Cybersecurity Professional Certificate", issuer: "Google", date: "2025", status: "Earned" },
+  { name: "AWS Academy Graduate - Cloud Foundations", issuer: "AWS Academy", date: "2026", status: "Earned" },
 ];
 
 export function Certifications() {
@@ -19,7 +19,7 @@ export function Certifications() {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHead eyebrow="credentials" title="Certifications" desc="Verified skills and continuous learning milestones." />
 
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CERTS.map((c, i) => {
             const earned = c.status === "Earned";
             return (
@@ -54,7 +54,12 @@ export function Certifications() {
                     <Calendar className="h-3.5 w-3.5" /> {c.date}
                   </span>
                   {earned && (
-                    <a href="#" className="inline-flex items-center gap-1 text-xs font-medium text-neon-cyan hover:underline">
+                    <a
+                      href={PROFILE.resume}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-neon-cyan hover:underline"
+                    >
                       Credential <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
@@ -70,8 +75,8 @@ export function Certifications() {
 
 /* ============ LEETCODE ============ */
 const LC = {
-  total: 320, easy: 150, medium: 140, hard: 30,
-  rating: 1642, streak: 42, acceptance: 68,
+  total: 150, easy: 70, medium: 50, hard: 30,
+  streak: 50, acceptance: 68,
 };
 
 const RECENT = [
@@ -97,13 +102,29 @@ export function LeetCode() {
   return (
     <section id="leetcode" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHead eyebrow="dsa.grind" title="LeetCode Dashboard" desc="Daily practice, tracked and honest." />
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="text-center sm:text-left">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-cyan">// dsa.grind</p>
+            <h2 className="mt-2 font-display text-4xl font-bold sm:text-5xl">
+              <span className="gradient-text">LeetCode Dashboard</span>
+            </h2>
+            <p className="mt-2 text-muted-foreground">Daily practice, tracked and honest.</p>
+          </div>
+          <a
+            href={PROFILE.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 px-4 py-2 text-sm font-medium text-neon-cyan transition hover:bg-neon-cyan/20 shadow-[0_0_15px_rgba(0,229,255,0.2)]"
+          >
+            @{PROFILE.leetcodeUsername} <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Solved breakdown */}
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} className="glass rounded-2xl p-6">
             <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Problems Solved</p>
-            <p className="mt-2 font-display text-5xl font-bold gradient-text">{LC.total}</p>
+            <p className="mt-2 font-display text-5xl font-bold gradient-text">{LC.total}+</p>
             <div className="mt-6 space-y-3">
               {[
                 { label: "Easy", n: LC.easy, color: "bg-emerald-400" },
@@ -127,19 +148,14 @@ export function LeetCode() {
                 </div>
               ))}
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-lg border border-border bg-white/5 p-3">
-                <TrendingUp className="mx-auto h-4 w-4 text-neon-cyan" />
-                <p className="mt-1 font-display text-lg font-bold">{LC.rating}</p>
-                <p className="text-[10px] text-muted-foreground">Rating</p>
-              </div>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-center">
               <div className="rounded-lg border border-border bg-white/5 p-3">
                 <Flame className="mx-auto h-4 w-4 text-amber-400" />
-                <p className="mt-1 font-display text-lg font-bold">{LC.streak}</p>
-                <p className="text-[10px] text-muted-foreground">Streak</p>
+                <p className="mt-1 font-display text-lg font-bold">{LC.streak} Days</p>
+                <p className="text-[10px] text-muted-foreground">Current Streak</p>
               </div>
               <div className="rounded-lg border border-border bg-white/5 p-3">
-                <Trophy className="mx-auto h-4 w-4 text-neon-purple" />
+                <Trophy className="mx-auto h-4 w-4 text-neon-cyan" />
                 <p className="mt-1 font-display text-lg font-bold">{LC.acceptance}%</p>
                 <p className="text-[10px] text-muted-foreground">Accepted</p>
               </div>

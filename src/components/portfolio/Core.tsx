@@ -7,6 +7,7 @@ import {
   Flame, Trophy, BookOpen, Briefcase, GraduationCap, ChevronUp,
   Search, Menu, X, Sparkles, Zap, Wifi, HardDrive, Fingerprint,
 } from "lucide-react";
+import { PROFILE } from "@/lib/profile";
 
 /* ---------- Utility: reveal on scroll ---------- */
 const fadeUp = {
@@ -67,7 +68,6 @@ const NAV = [
   { href: "#leetcode", label: "LeetCode" },
   { href: "#github", label: "GitHub" },
   { href: "#experience", label: "Experience" },
-  { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -161,11 +161,12 @@ export function Navbar() {
    HERO
    ========================================================= */
 const ROLES = [
-  "Cybersecurity Engineer",
-  "Security Researcher",
-  "SOC Analyst",
-  "Ethical Hacker",
+  "Software Development Engineer",
+  "Full Stack Developer",
   "Java Developer",
+  "Problem Solver",
+  "System Design Enthusiast",
+  "Backend Developer",
 ];
 
 function useTyping(words: string[], speed = 80, pause = 1500) {
@@ -239,15 +240,21 @@ export function Hero() {
           </div>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I build secure systems, solve algorithmic problems, and explore the depths of digital security —
-            from SOC operations to ethical hacking and forensic analysis.
+            I build scalable software applications, solve complex algorithmic problems, and explore
+            software engineering through full-stack development, system design, and Low-Level Design (LLD).
+            I focus on writing clean, efficient code and designing reliable, maintainable systems to solve real-world problems.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_rgba(0,229,255,0.35)] transition hover:shadow-[0_0_40px_rgba(139,92,246,0.5)]">
               View Projects <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </a>
-            <a href="#" className="inline-flex items-center gap-2 rounded-lg border border-border bg-white/5 px-5 py-3 text-sm font-semibold text-foreground backdrop-blur transition hover:bg-white/10">
+            <a
+              href={PROFILE.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white/5 px-5 py-3 text-sm font-semibold text-foreground backdrop-blur transition hover:bg-white/10"
+            >
               <Download className="h-4 w-4" /> Resume
             </a>
             <a href="#contact" className="inline-flex items-center gap-2 rounded-lg border border-neon-purple/40 bg-neon-purple/10 px-5 py-3 text-sm font-semibold text-neon-purple transition hover:bg-neon-purple/20">
@@ -257,13 +264,16 @@ export function Hero() {
 
           <div className="mt-10 flex items-center gap-4 text-muted-foreground">
             {[
-              { Icon: Github, href: "https://github.com", label: "GitHub" },
-              { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { Icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+              { Icon: Github, href: PROFILE.github, label: "GitHub" },
+              { Icon: Linkedin, href: PROFILE.linkedin, label: "LinkedIn" },
+              { Icon: Code2, href: PROFILE.leetcode, label: "LeetCode" },
+              { Icon: Mail, href: `mailto:${PROFILE.email}`, label: "Email" },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={label}
                 className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-white/5 transition hover:border-neon-cyan/50 hover:text-neon-cyan"
               >
@@ -298,13 +308,13 @@ export function Hero() {
               </motion.div>
             ))}
             <div className="relative z-10 grid h-32 w-32 place-items-center rounded-2xl bg-gradient-to-br from-neon-purple to-neon-cyan shadow-[0_0_60px_rgba(139,92,246,0.5)]">
-              <Shield className="h-16 w-16 text-background" strokeWidth={2} />
+              <Code2 className="h-16 w-16 text-background" strokeWidth={2} />
             </div>
             <p className="relative z-10 mt-6 font-mono text-xs text-neon-cyan/80">
-              [ SYSTEM: SECURE ]
+              [ STATUS: BUILDING SCALABLE SYSTEMS ]
             </p>
             <div className="relative z-10 mt-2 grid grid-cols-3 gap-2 text-center">
-              {["SOC", "VAPT", "DFIR"].map((t) => (
+              {["LLD", "DSA", "FULL STACK"].map((t) => (
                 <span key={t} className="rounded border border-neon-cyan/30 bg-neon-cyan/5 px-2 py-1 font-mono text-[10px] text-neon-cyan">
                   {t}
                 </span>

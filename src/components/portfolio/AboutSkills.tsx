@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  GraduationCap, Shield, Bug, Terminal, Search, Coffee,
-  Code2, Lock, Network, Wrench, Globe, Cpu,
+  GraduationCap, Terminal, Coffee, Code2, Globe, Cpu,
+  Server, Database, Layers,
 } from "lucide-react";
 import { SectionHead, fadeUp } from "./Core";
 
 /* ================= ABOUT ================= */
 const TIMELINE = [
-  { icon: GraduationCap, title: "Engineering Student", desc: "Pursuing B.E. in Cybersecurity — building a strong CS foundation." },
-  { icon: Shield, title: "Cybersecurity Enthusiast", desc: "Deep-diving into offensive & defensive security domains." },
-  { icon: Bug, title: "Ethical Hacking Learner", desc: "Practicing on TryHackMe, HackTheBox and CTF platforms." },
-  { icon: Terminal, title: "Security Operations", desc: "Learning SIEM, threat detection, and incident response." },
-  { icon: Search, title: "Digital Forensics", desc: "Exploring memory, disk, and network forensic techniques." },
-  { icon: Coffee, title: "Java & DSA", desc: "Solving problems daily — Java is my primary language." },
+  { icon: GraduationCap, title: "Engineering Student", desc: "Building strong foundations in CS, software engineering, and systems." },
+  { icon: Coffee, title: "Java & Backend Engineering", desc: "Architecting backend applications with Java, Spring Boot, and robust APIs." },
+  { icon: Code2, title: "Data Structures & Algorithms", desc: "Practicing problem-solving daily on LeetCode with 50+ day streak." },
+  { icon: Layers, title: "System Design & LLD", desc: "Applying OOP, SOLID principles, design patterns, and clean architecture." },
+  { icon: Globe, title: "Full-Stack Development", desc: "Building responsive, modern applications with React, Next.js, and APIs." },
+  { icon: Terminal, title: "Developer Tools", desc: "Containerizing with Docker, automating with Git, and utilizing Linux CLI." },
 ];
 
 const STATS = [
-  { label: "Projects Completed", value: 24 },
-  { label: "LeetCode Problems", value: 320 },
-  { label: "Certifications", value: 8 },
+  { label: "Projects Completed", value: 3 },
+  { label: "LeetCode Problems", value: 150 },
+  { label: "Certifications", value: 3 },
   { label: "GitHub Repositories", value: 42 },
 ];
 
@@ -78,16 +78,16 @@ export function About() {
           <div>
             <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} className="glass rounded-2xl p-8">
               <h3 className="font-display text-2xl font-bold">
-                Securing the digital frontier, one bit at a time.
+                Engineering reliable systems & solving complex problems.
               </h3>
               <p className="mt-4 text-muted-foreground">
-                I'm a cybersecurity engineering student passionate about building resilient systems and
-                understanding how they break. My interests span from SOC operations and threat hunting
-                to reverse engineering, digital forensics, and secure software development.
+                I build scalable software applications, solve complex algorithmic problems, and explore
+                software engineering through full-stack development, system design, and Low-Level Design (LLD).
               </p>
               <p className="mt-3 text-muted-foreground">
-                When I'm not analyzing packets or writing Java, you'll find me on CTF platforms,
-                open-source repos, or writing about what I learn.
+                I focus on writing clean, efficient code and designing reliable, maintainable systems to solve real-world problems.
+                Whether architecting backend services in Java, crafting responsive full-stack interfaces, or analyzing DSA patterns,
+                I thrive on turning complex challenges into robust solutions.
               </p>
             </motion.div>
 
@@ -117,55 +117,110 @@ export function About() {
 }
 
 /* ================= SKILLS ================= */
-const SKILL_GROUPS = [
+const SKILL_GROUPS: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  badge?: string;
+  items?: { name: string; note?: string }[];
+  skills?: string[];
+}[] = [
   {
-    icon: Code2, title: "Programming",
+    icon: Code2,
+    title: "Programming Languages",
+    badge: "Core",
     items: [
-      { name: "Java", level: 90 },
-      { name: "Python", level: 80 },
-      { name: "C", level: 75 },
+      { name: "Java", note: "Primary Language" },
+      { name: "Python", note: "Proficient" },
+      { name: "C", note: "Working Knowledge" },
+      { name: "JavaScript", note: "Proficient" },
     ],
   },
   {
-    icon: Lock, title: "Cybersecurity",
-    items: [
-      { name: "OWASP Top 10", level: 88 },
-      { name: "VAPT", level: 82 },
-      { name: "SIEM", level: 75 },
-      { name: "SOC Operations", level: 78 },
-      { name: "Linux", level: 88 },
-      { name: "Digital Forensics", level: 72 },
+    icon: Cpu,
+    title: "Data Structures & Algorithms",
+    badge: "Problem Solving",
+    skills: [
+      "Arrays and Strings",
+      "Hashing",
+      "Two Pointers and Sliding Window",
+      "Binary Search",
+      "Linked Lists",
+      "Stacks and Queues",
+      "Trees and Graphs",
+      "Recursion and Backtracking",
+      "Dynamic Programming",
+      "Time and Space Complexity Analysis",
     ],
   },
   {
-    icon: Network, title: "Networking",
-    items: [
-      { name: "TCP/IP", level: 85 },
-      { name: "DNS", level: 82 },
-      { name: "HTTP/S", level: 88 },
-      { name: "Routing", level: 75 },
-      { name: "Switching", level: 72 },
+    icon: Server,
+    title: "Backend Development",
+    badge: "Java & APIs",
+    skills: [
+      "Java",
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Security",
+      "RESTful API Development",
+      "Authentication and Authorization",
+      "JWT",
+      "CRUD Operations",
     ],
   },
   {
-    icon: Wrench, title: "Tools",
-    items: [
-      { name: "Burp Suite", level: 85 },
-      { name: "Wireshark", level: 82 },
-      { name: "Nmap", level: 88 },
-      { name: "Metasploit", level: 75 },
-      { name: "Git", level: 90 },
-      { name: "Docker", level: 72 },
-      { name: "Kali Linux", level: 85 },
+    icon: Globe,
+    title: "Frontend Development",
+    badge: "Modern Web",
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "React.js",
+      "Next.js",
+      "Responsive Web Design",
+      "REST API Integration",
+      "Component-Based Architecture",
     ],
   },
   {
-    icon: Globe, title: "Web",
-    items: [
-      { name: "HTML", level: 90 },
-      { name: "CSS", level: 85 },
-      { name: "JavaScript", level: 80 },
-      { name: "React", level: 78 },
+    icon: Database,
+    title: "Databases",
+    badge: "Storage & SQL",
+    skills: [
+      "MySQL",
+      "SQL",
+      "Database Design",
+      "Schema Relationships",
+      "Query Optimization Basics",
+    ],
+  },
+  {
+    icon: Layers,
+    title: "System Design & Software Engineering",
+    badge: "Architecture & LLD",
+    skills: [
+      "Object-Oriented Programming (OOP)",
+      "Low-Level Design (LLD)",
+      "SOLID Principles",
+      "Design Patterns",
+      "Software Development Life Cycle (SDLC)",
+      "API Design",
+      "Database Modeling",
+      "Basic High-Level Design (HLD)",
+      "Scalability and Maintainability Fundamentals",
+    ],
+  },
+  {
+    icon: Terminal,
+    title: "Developer Tools",
+    badge: "DevOps & CLI",
+    skills: [
+      "Git and GitHub",
+      "VS Code",
+      "Postman",
+      "Maven",
+      "Docker",
+      "Linux Command Line",
     ],
   },
 ];
@@ -174,7 +229,11 @@ export function Skills() {
   return (
     <section id="skills" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHead eyebrow="capabilities" title="Skills & Stack" desc="The languages, tools, and disciplines I work with." />
+        <SectionHead
+          eyebrow="capabilities"
+          title="Skills & Tech Stack"
+          desc="Languages, algorithms, full-stack frameworks, databases, and system design principles I work with."
+        />
 
         <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((g, gi) => (
@@ -184,34 +243,65 @@ export function Skills() {
               whileInView="show"
               viewport={{ once: true, margin: "-50px" }}
               variants={fadeUp}
-              transition={{ delay: gi * 0.06 }}
-              className="glass hover-glow group rounded-2xl p-6"
+              transition={{ delay: gi * 0.05 }}
+              className={`glass hover-glow group flex flex-col justify-between rounded-2xl p-6 ${
+                g.title.includes("System Design") ? "md:col-span-2 lg:col-span-2" : ""
+              }`}
             >
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20 text-neon-cyan">
-                  <g.icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-lg font-semibold">{g.title}</h3>
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20 text-neon-cyan shadow-[0_0_15px_rgba(0,229,255,0.15)]">
+                      <g.icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-base font-semibold sm:text-lg">{g.title}</h3>
+                  </div>
+                  {g.badge && (
+                    <span className="rounded-full border border-neon-cyan/30 bg-neon-cyan/10 px-2.5 py-0.5 font-mono text-[10px] text-neon-cyan">
+                      {g.badge}
+                    </span>
+                  )}
+                </div>
+
+                {g.items ? (
+                  <ul className="mt-5 space-y-2.5">
+                    {g.items.map((s) => (
+                      <li
+                        key={s.name}
+                        className="flex items-center justify-between rounded-lg border border-border/50 bg-white/5 px-3 py-2 text-sm"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-neon-cyan" />
+                          <span className="font-medium text-foreground">{s.name}</span>
+                        </div>
+                        {s.note && (
+                          <span
+                            className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                              s.note.includes("Primary")
+                                ? "border border-neon-cyan/40 bg-neon-cyan/15 text-neon-cyan shadow-[0_0_10px_rgba(0,229,255,0.2)]"
+                                : "border border-border/50 bg-white/5 text-muted-foreground"
+                            }`}
+                          >
+                            {s.note}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {g.skills?.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-white/5 px-2.5 py-1 text-xs text-foreground/90 transition hover:border-neon-cyan/40 hover:bg-neon-cyan/10 hover:text-neon-cyan"
+                      >
+                        <span className="h-1 w-1 rounded-full bg-neon-cyan/70" />
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-              <ul className="mt-5 space-y-3">
-                {g.items.map((s) => (
-                  <li key={s.name} title={`${s.name} — ${s.level}%`}>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-foreground/90">{s.name}</span>
-                      <span className="font-mono text-xs text-muted-foreground">{s.level}%</span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${s.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, ease: "easeOut" }}
-                        className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple"
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </motion.div>
           ))}
         </div>

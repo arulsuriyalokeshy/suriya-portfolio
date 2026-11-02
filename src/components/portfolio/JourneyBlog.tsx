@@ -2,9 +2,10 @@ import { motion } from "framer-motion";
 import {
   Github, Users, Star, GitFork, GitCommit, Book,
   GraduationCap, Briefcase, Award, Code2, Trophy,
-  BookOpen, ExternalLink, ArrowRight, Rocket,
+  ExternalLink, ArrowRight, Rocket,
 } from "lucide-react";
 import { SectionHead, fadeUp } from "./Core";
+import { PROFILE } from "@/lib/profile";
 
 /* =============== GITHUB =============== */
 const GH_STATS = [
@@ -23,10 +24,10 @@ const LANGS = [
 ];
 
 const PINNED = [
-  { name: "siem-log-analyzer", desc: "AI-driven SIEM log correlation engine.", lang: "Python", stars: 84, forks: 12 },
-  { name: "owasp-scanner", desc: "Modular OWASP Top 10 vulnerability scanner.", lang: "Python", stars: 62, forks: 9 },
-  { name: "net-monitor", desc: "Real-time network monitoring dashboard.", lang: "Java", stars: 47, forks: 6 },
-  { name: "dsa-java", desc: "Daily DSA solutions in Java with notes.", lang: "Java", stars: 21, forks: 4 },
+  { name: "dsa-visualizer", desc: "Interactive algorithm learning & step-by-step code execution platform.", lang: "TypeScript", stars: 45, forks: 8 },
+  { name: "python-port-scanner", desc: "Multithreaded TCP port scanner with web interface & report export.", lang: "Python", stars: 38, forks: 6 },
+  { name: "autonomous-soc", desc: "Multi-agent AI threat detection and SIEM incident response platform.", lang: "Python", stars: 52, forks: 11 },
+  { name: "dsa-problem-solving", desc: "Complex algorithmic problem solutions, LLD patterns, and system design notes.", lang: "Java", stars: 29, forks: 5 },
 ];
 
 export function GitHubSection() {
@@ -103,7 +104,9 @@ export function GitHubSection() {
             {PINNED.map((r, i) => (
               <motion.a
                 key={r.name}
-                href="#"
+                href={`${PROFILE.github}?tab=repositories`}
+                target="_blank"
+                rel="noopener noreferrer"
                 initial="hidden" whileInView="show" viewport={{ once: true }}
                 variants={fadeUp} transition={{ delay: i * 0.06 }}
                 className="glass hover-glow block rounded-2xl p-5"
@@ -127,8 +130,13 @@ export function GitHubSection() {
         </div>
 
         <div className="mt-10 text-center">
-          <a href="https://github.com" className="inline-flex items-center gap-2 rounded-lg border border-border bg-white/5 px-5 py-3 text-sm font-medium transition hover:border-neon-cyan/50 hover:text-neon-cyan">
-            <Github className="h-4 w-4" /> View full profile <ArrowRight className="h-4 w-4" />
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-white/5 px-5 py-3 text-sm font-medium transition hover:border-neon-cyan/50 hover:text-neon-cyan"
+          >
+            <Github className="h-4 w-4" /> View full profile (@{PROFILE.githubUsername}) <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -137,11 +145,37 @@ export function GitHubSection() {
 }
 
 /* =============== EXPERIENCE =============== */
-const EXP = [
-  { type: "Education", icon: GraduationCap, title: "B.E. Cybersecurity Engineering", org: "Your University", date: "2023 — Present", desc: "Core CS, network security, cryptography, and secure software design." },
-  { type: "Internship", icon: Briefcase, title: "Cybersecurity Intern", org: "Security Firm", date: "2025", desc: "Assisted SOC team with triage, log analysis, and phishing investigations." },
-  { type: "Training", icon: BookOpen, title: "Ethical Hacking Bootcamp", org: "EC-Council", date: "2024", desc: "Hands-on labs across recon, exploitation, and post-exploitation." },
-  { type: "Hackathon", icon: Trophy, title: "National CyberSec Hackathon — Finalist", org: "TechFest", date: "2024", desc: "Built a real-time phishing URL detector; ranked in top 10." },
+const EXP: {
+  type: string;
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  org: string;
+  date: string;
+  desc?: string;
+  tech?: string[];
+  bullets?: string[];
+}[] = [
+  {
+    type: "Education",
+    icon: GraduationCap,
+    title: "B.E. Cybersecurity Engineering",
+    org: "Saveetha Engineering College, Chennai",
+    date: "2023 — Present",
+    desc: "Building a strong foundation in computer science, programming, data structures and algorithms, database systems, and software engineering, with an interest in scalable application development and secure software design.",
+  },
+  {
+    type: "Internship",
+    icon: Briefcase,
+    title: "Web Developer Intern",
+    org: "Connect Infosystems",
+    date: "2024",
+    tech: ["HTML", "CSS", "JavaScript", "Java"],
+    bullets: [
+      "Developed and styled web pages using HTML and CSS, gaining practical experience in frontend development and responsive web design.",
+      "Worked with JavaScript to implement web functionality and improve user interactions while debugging and refining application behavior.",
+      "Collaborated on assigned development tasks and gained exposure to version control and software development practices.",
+    ],
+  },
 ];
 
 export function Experience() {
@@ -159,17 +193,41 @@ export function Experience() {
                 <motion.li
                   key={e.title}
                   initial="hidden" whileInView="show" viewport={{ once: true }}
-                  variants={fadeUp} transition={{ delay: i * 0.06 }}
+                  variants={fadeUp} transition={{ delay: i * 0.08 }}
                   className={`relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-8 ${right ? "md:[&>div]:col-start-2" : ""}`}
                 >
                   <span className="absolute left-0 top-2 grid h-8 w-8 place-items-center rounded-full border border-neon-cyan/40 bg-background text-neon-cyan shadow-[0_0_15px_rgba(0,229,255,0.3)] md:left-1/2 md:-translate-x-1/2">
                     <e.icon className="h-4 w-4" />
                   </span>
-                  <div className={`glass hover-glow rounded-2xl p-5 ${right ? "" : "md:text-right"}`}>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-neon-cyan">{e.type} · {e.date}</p>
-                    <h3 className="mt-1 font-display text-lg font-semibold">{e.title}</h3>
-                    <p className="text-sm text-muted-foreground">{e.org}</p>
-                    <p className="mt-2 text-sm text-muted-foreground">{e.desc}</p>
+                  <div className="glass hover-glow rounded-2xl p-6 text-left">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-neon-cyan">{e.type}</p>
+                      <span className="rounded-full border border-border/60 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        {e.date}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{e.title}</h3>
+                    <p className="text-sm font-medium text-neon-cyan/90">{e.org}</p>
+                    {e.desc && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>}
+                    {e.tech && (
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {e.tech.map((t) => (
+                          <span key={t} className="rounded-md border border-neon-cyan/30 bg-neon-cyan/10 px-2 py-0.5 font-mono text-[10px] text-neon-cyan">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {e.bullets && (
+                      <ul className="mt-3.5 space-y-2 text-xs leading-relaxed text-muted-foreground">
+                        {e.bullets.map((b, bi) => (
+                          <li key={bi} className="flex items-start gap-2">
+                            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan/80" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </motion.li>
               );
@@ -184,10 +242,10 @@ export function Experience() {
 /* =============== ACHIEVEMENTS =============== */
 const ACHIEVEMENTS = [
   { icon: Trophy, title: "School Second Rank", desc: "Ranked 2nd overall in academic performance in senior year." },
-  { icon: Award, title: "Cybersecurity Projects", desc: "Shipped 6+ security projects across offensive and defensive domains." },
-  { icon: Code2, title: "DSA Journey", desc: "320+ problems on LeetCode with 42-day streak." },
+  { icon: Award, title: "Software & Security Projects", desc: "Shipped interactive platforms, network tools, and autonomous AI systems." },
+  { icon: Code2, title: "DSA Journey", desc: "150+ problems solved on LeetCode with an active 50-day streak." },
   { icon: Github, title: "Open Source Contributions", desc: "Merged PRs across security tooling and educational repos." },
-  { icon: Rocket, title: "Problem Solving", desc: "Hackathon finalist and CTF top-100 finisher." },
+  { icon: Rocket, title: "Problem Solving", desc: "Hackathon finalist and competitive programming enthusiast." },
 ];
 
 export function Achievements() {
@@ -215,51 +273,3 @@ export function Achievements() {
   );
 }
 
-/* =============== BLOG =============== */
-const POSTS = [
-  { title: "Threat Hunting with Sigma Rules", tags: ["Cybersecurity", "SIEM"], date: "Jul 2026", gradient: "from-neon-cyan to-neon-blue" },
-  { title: "Java Concurrency: A Practical Guide", tags: ["Java"], date: "Jun 2026", gradient: "from-orange-400 to-neon-purple" },
-  { title: "Linux Hardening Checklist for 2026", tags: ["Linux"], date: "May 2026", gradient: "from-neon-purple to-neon-cyan" },
-  { title: "DNS Deep Dive for Blue Teamers", tags: ["Networking"], date: "Apr 2026", gradient: "from-neon-blue to-neon-purple" },
-  { title: "Memory Forensics with Volatility 3", tags: ["Digital Forensics"], date: "Mar 2026", gradient: "from-rose-400 to-neon-purple" },
-  { title: "Using AI to Triage Security Alerts", tags: ["AI", "Cybersecurity"], date: "Feb 2026", gradient: "from-neon-cyan to-emerald-400" },
-];
-
-export function Blog() {
-  return (
-    <section id="blog" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHead eyebrow="writing" title="Latest Posts" desc="Notes from the security trenches and code lab." />
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {POSTS.map((p, i) => (
-            <motion.article
-              key={p.title}
-              initial="hidden" whileInView="show" viewport={{ once: true }}
-              variants={fadeUp} transition={{ delay: i * 0.05 }}
-              className="glass hover-glow group overflow-hidden rounded-2xl"
-            >
-              <div className={`relative h-40 bg-gradient-to-br ${p.gradient}`}>
-                <div className="absolute inset-0 grid-bg opacity-30" />
-                <BookOpen className="absolute bottom-4 right-4 h-8 w-8 text-background/70" />
-              </div>
-              <div className="p-6">
-                <p className="text-xs text-muted-foreground">{p.date}</p>
-                <h3 className="mt-1 font-display text-lg font-semibold transition group-hover:text-neon-cyan">{p.title}</h3>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {p.tags.map((t) => (
-                    <span key={t} className="rounded-md border border-border bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <a href="#" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-neon-cyan hover:underline">
-                  Read more <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}

@@ -5,7 +5,7 @@ import {
 import { About, Skills } from "@/components/portfolio/AboutSkills";
 import { Projects } from "@/components/portfolio/Projects";
 import { Certifications, LeetCode } from "@/components/portfolio/CertsLeetCode";
-import { GitHubSection, Experience, Achievements, Blog } from "@/components/portfolio/JourneyBlog";
+import { GitHubSection, Experience, Achievements } from "@/components/portfolio/JourneyBlog";
 import { Contact, Footer, Loader } from "@/components/portfolio/ContactFooter";
 
 export const Route = createFileRoute("/")({
@@ -35,7 +35,6 @@ function Index() {
         <GitHubSection />
         <Experience />
         <Achievements />
-        <Blog />
         <Contact />
       </main>
       <Footer />

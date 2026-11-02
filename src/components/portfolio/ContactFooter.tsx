@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Github, Linkedin, Mail, MapPin, Download, Send, CheckCircle2,
-  ArrowUp, Shield, Terminal,
+  ArrowUp, Shield, Terminal, Code2,
 } from "lucide-react";
 import { SectionHead, fadeUp } from "./Core";
+import { PROFILE } from "@/lib/profile";
 
 /* ============ CONTACT ============ */
 type FormState = { name: string; email: string; subject: string; message: string };
@@ -66,23 +67,29 @@ export function Contact() {
 
             <ul className="mt-6 space-y-4 text-sm">
               {[
-                { Icon: Mail, label: "hello@suriya.dev", href: "mailto:hello@suriya.dev" },
-                { Icon: MapPin, label: "Tamil Nadu, India", href: null },
-                { Icon: Github, label: "github.com/suriya", href: "https://github.com" },
-                { Icon: Linkedin, label: "linkedin.com/in/suriya", href: "https://linkedin.com" },
+                { Icon: Mail, label: PROFILE.email, href: `mailto:${PROFILE.email}` },
+                { Icon: MapPin, label: PROFILE.location, href: null },
+                { Icon: Github, label: `github.com/${PROFILE.githubUsername}`, href: PROFILE.github },
+                { Icon: Linkedin, label: `linkedin.com/in/${PROFILE.linkedinUsername}`, href: PROFILE.linkedin },
+                { Icon: Code2, label: `leetcode.com/u/${PROFILE.leetcodeUsername}`, href: PROFILE.leetcode },
               ].map(({ Icon, label, href }) => {
                 const inner = (
                   <>
                     <span className="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-neon-cyan">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span>{label}</span>
+                    <span className="truncate">{label}</span>
                   </>
                 );
                 return (
                   <li key={label}>
                     {href ? (
-                      <a href={href} className="flex items-center gap-3 transition hover:text-neon-cyan">
+                      <a
+                        href={href}
+                        target={href.startsWith("http") ? "_blank" : undefined}
+                        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="flex items-center gap-3 transition hover:text-neon-cyan"
+                      >
                         {inner}
                       </a>
                     ) : (
@@ -93,7 +100,12 @@ export function Contact() {
               })}
             </ul>
 
-            <a href="#" className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_25px_rgba(0,229,255,0.3)]">
+            <a
+              href={PROFILE.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-purple px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_25px_rgba(0,229,255,0.3)]"
+            >
               <Download className="h-4 w-4" /> Download Resume
             </a>
           </motion.div>
@@ -213,13 +225,16 @@ export function Footer() {
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Social</p>
           <div className="mt-4 flex gap-3">
             {[
-              { Icon: Github, href: "https://github.com", label: "GitHub" },
-              { Icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { Icon: Mail, href: "mailto:hello@suriya.dev", label: "Email" },
+              { Icon: Github, href: PROFILE.github, label: "GitHub" },
+              { Icon: Linkedin, href: PROFILE.linkedin, label: "LinkedIn" },
+              { Icon: Code2, href: PROFILE.leetcode, label: "LeetCode" },
+              { Icon: Mail, href: `mailto:${PROFILE.email}`, label: "Email" },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={label}
                 className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-white/5 transition hover:border-neon-cyan/50 hover:text-neon-cyan"
               >

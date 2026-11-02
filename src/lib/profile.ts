@@ -1,0 +1,23 @@
+export const PROFILE = {
+  name: "Suriya Prakash",
+  brand: "suriya.dev",
+  tagline: "Available for internships & full-time opportunities",
+  bio: "I build scalable software applications, solve complex algorithmic problems, and explore software engineering through full-stack development, system design, and Low-Level Design (LLD). I focus on writing clean, efficient code and designing reliable, maintainable systems to solve real-world problems.",
+  roles: [
+    "Software Development Engineer",
+    "Full Stack Developer",
+    "Java Developer",
+    "Problem Solver",
+    "System Design Enthusiast",
+    "Backend Developer",
+  ],
+  email: "suriyaprakashsuriya371@gmail.com",
+  location: "Tamil Nadu, India",
+  github: "https://github.com/arulsuriyalokeshy",
+  githubUsername: "arulsuriyalokeshy",
+  linkedin: "https://www.linkedin.com/in/suriyaprakashsj",
+  linkedinUsername: "suriyaprakashsj",
+  leetcode: "https://leetcode.com/u/arulsuriyalokeshy/",
+  leetcodeUsername: "arulsuriyalokeshy",
+  resume: "https://drive.google.com/drive/folders/10czCYKUVxceKcDlmrUNFE5HSFNyvPIvG",
+} as const;
